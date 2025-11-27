@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aurora Trips</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Aurora Background -->
+<div class="aurora"></div>
+
+<!-- Header -->
+<header class="topbar">
+  <h1>AURORA<span>TRIPS</span></h1>
+  <button class="pill" onclick="openLogin()">Sign In</button>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h2>Travel Beyond Luxury</h2>
+  <p>Futuristic journeys crafted for elite travelers</p>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search destination..." onkeyup="filterCards()">
+  </div>
+
+  <div class="hero-btns">
+    <button onclick="scrollTo('offers')">Offers</button>
+    <button class="ghost" onclick="scrollTo('service')">24×7 Service</button>
+  </div>
+</section>
+
+<!-- Offers Section -->
+<section class="offers" id="offers">
+  <h2>🔥 Exclusive Offers</h2>
+  <div class="offer-grid">
+    <div class="offer-card">💎 Flat 30% off on Bali</div>
+    <div class="offer-card">✈️ Free Flight Upgrade – Paris</div>
+    <div class="offer-card">🏨 Luxury Hotels Included – Dubai</div>
+  </div>
+</section>
+
+<!-- Destinations Cards -->
+<section class="cards" id="cards">
+  <div class="glass" data-name="bali">
+    <span class="fav" onclick="toggleFav(this)">♡</span>
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+    <h3>Bali</h3>
+    <button onclick="openBooking('Bali')">Book Now</button>
+  </div>
+
+  <div class="glass" data-name="paris">
+    <span class="fav" onclick="toggleFav(this)">♡</span>
+    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34">
+    <h3>Paris</h3>
+    <button onclick="openBooking('Paris')">Book Now</button>
+  </div>
+
+  <div class="glass" data-name="dubai">
+    <span class="fav" onclick="toggleFav(this)">♡</span>
+    <img src="https://images.unsplash.com/photo-1528702748617-c64d49f918af">
+    <h3>Dubai</h3>
+    <button onclick="openBooking('Dubai')">Book Now</button>
+  </div>
+</section>
+
+<!-- 24x7 Service Section -->
+<section class="service" id="service">
+  <h2>🏠 24×7 Home Service</h2>
+  <div class="service-grid">
+    <div>📞 Personal Travel Advisor</div>
+    <div>🚗 Home Pickup & Drop</div>
+    <div>🕒 Anytime Booking Support</div>
+    <div>🛂 Visa & Document Assistance</div>
+  </div>
+</section>
+
+<!-- Booking Modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <input id="nameInput" placeholder="Your Name">
+    <input id="emailInput" placeholder="Email">
+    <button onclick="confirmBooking()">Confirm Booking</button>
+    <p id="success"></p>
+    <button class="close" onclick="closeBooking()">Close</button>
+  </div>
+</div>
+
+<!-- Sign In Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h2>Sign In</h2>
+    <input id="loginEmail" placeholder="Email">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Sign In</button>
+    <button class="close" onclick="closeLogin()">Close</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
